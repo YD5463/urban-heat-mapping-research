@@ -1,0 +1,302 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{textcomp}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{hyperref}
+
+\title{Pairwise Micro-climate Offsets, Day and Night:\\Summary of the Leave-One-Station-Out Experiment}
+\author{Yosef Danan, Bar Ilan University}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{What was tested}
+The experiment follows the guideline of Oren Glickman. For two stations $i$ and $j$ at the same hour $t$ we predict the
+temperature \emph{difference}
+\[ \Delta T_{ij,t} = T_{i,t} - T_{j,t} \]
+where $i$ is the \emph{target} station (the one we want to estimate) and $j$ is the \emph{reference} station (the one whose
+reading we have). The reading of $j$ is \textbf{not} a model input; it is only used afterwards, to turn the predicted
+difference into a temperature: $\hat T_{i,t} = T_{j,t} + \widehat{\Delta T}_{ij,t}$.
+
+\begin{itemize}
+\item \textbf{Data:} UrbanSENSE, Durham NC: 39 stations, hourly, 2024-07-01 to 2024-08-31.
+Every ordered pair is used, so $(i,j)$ and $(j,i)$ are two different rows (1,482 ordered pairs).
+\item \textbf{Day and night} are modelled separately: day is solar zenith angle $<90^\circ$, night is $\ge 90^\circ$.
+This gives 852 day hours (1,178,810 rows) and 635 night hours
+(880,730 rows).
+\item \textbf{Validation:} leave-one-station-out over all 39 stations. In fold $q$ the model is trained only on
+pairs where neither $i$ nor $j$ is $q$, and tested on every pair $(q,j)$. Station $q$ is never seen in training,
+not even as a reference.
+\item \textbf{Nested configurations} (each holds every feature of the one before it):
+  \begin{itemize}
+  \item \textbf{B0}: $\widehat{\Delta T}=0$, i.e.\ copy the neighbour's reading.
+  \item \textbf{B1}: distance, bearing from $j$ to $i$, hour of day (5 features).
+  \item \textbf{M2}: B1 + static site features of $i$, of $j$ and their difference (sky view factor, NDBI, NDVI; by day also
+  albedo and NDMI), distance to a main road, built-up land cover, elevation difference
+  (27 features by day, 21 at night).
+  \item \textbf{M3}: M2 + the regime's ERA5 weather and radiation variables
+  (37 by day, 30 at night).
+  \end{itemize}
+\item \textbf{Learners:} LightGBM, XGBoost, Ridge, CatBoost, all with library default settings, each fold trained on
+the same random sample of 300,000 rows.
+\item \textbf{Metric:} pooled pair-level RMSE and MAE (\textdegree C) over all out-of-fold rows. Uncertainty comes from
+resampling the 39 target stations; the paired Wilcoxon test is run on the 39 per-station RMSEs.
+\end{itemize}
+
+\section{One input example}
+Day example: target station $i=2968885$, reference station $j=2558027$, at 2024-08-13 15:00:00-04:00.
+The stations are 2653\,m apart. Every row the model sees looks like this
+(the M3 feature set; B1 uses only the first group, M2 the first two):
+
+{\small
+\begin{longtable}{llrp{7.2cm}}
+\toprule
+Group & Feature & Value & Meaning \\
+\midrule
+\endhead
+B1 & \texttt{dist\_m} & 2653 & distance between target i and reference j (m) \\
+B1 & \texttt{bearing\_sin} & 0.3997 & sine of the bearing from j to i \\
+B1 & \texttt{bearing\_cos} & 0.9167 & cosine of the bearing from j to i \\
+B1 & \texttt{hour\_sin} & -0.7071 & hour of day, sine \\
+B1 & \texttt{hour\_cos} & -0.7071 & hour of day, cosine \\
+M2 & \texttt{SVF\_i} & 0.9982 & sky view factor (tree + building DSM, 0--1), target i \\
+M2 & \texttt{SVF\_j} & 0.8149 & sky view factor (tree + building DSM, 0--1), reference j \\
+M2 & \texttt{dSVF} & 0.1833 & sky view factor (tree + building DSM, 0--1), i minus j \\
+M2 & \texttt{NDBI\_i} & -0.1243 & built-up index (Landsat, summer 2024), target i \\
+M2 & \texttt{NDBI\_j} & 0.06882 & built-up index (Landsat, summer 2024), reference j \\
+M2 & \texttt{dNDBI} & -0.1932 & built-up index (Landsat, summer 2024), i minus j \\
+M2 & \texttt{NDVI\_i} & 0.4854 & vegetation index (Landsat, summer 2024), target i \\
+M2 & \texttt{NDVI\_j} & 0.2739 & vegetation index (Landsat, summer 2024), reference j \\
+M2 & \texttt{dNDVI} & 0.2115 & vegetation index (Landsat, summer 2024), i minus j \\
+M2 & \texttt{Albedo\_i} & 0.1766 & surface albedo (summer 2024), target i \\
+M2 & \texttt{Albedo\_j} & 0.1441 & surface albedo (summer 2024), reference j \\
+M2 & \texttt{dAlbedo} & 0.03254 & surface albedo (summer 2024), i minus j \\
+M2 & \texttt{NDMI\_i} & 0.1498 & moisture index, target i \\
+M2 & \texttt{NDMI\_j} & 0.1041 & moisture index, reference j \\
+M2 & \texttt{dNDMI} & 0.04574 & moisture index, i minus j \\
+M2 & \texttt{log\_mw\_i} & 6.337 & log(1 + distance to nearest motorway/trunk/primary road, m), target i \\
+M2 & \texttt{log\_mw\_j} & 5.425 & log(1 + distance to nearest motorway/trunk/primary road, m), reference j \\
+M2 & \texttt{dlog\_mw} & 0.9124 & log(1 + distance to nearest motorway/trunk/primary road, m), i minus j \\
+M2 & \texttt{ESA\_50\_i} & 1 & ESA WorldCover built-up (1) or not (0), target i \\
+M2 & \texttt{ESA\_50\_j} & 0 & ESA WorldCover built-up (1) or not (0), reference j \\
+M2 & \texttt{same\_landcover} & 0 & 1 if i and j share the ESA land-cover class \\
+M2 & \texttt{delev} & -6.572 & elevation of i minus elevation of j (m) \\
+M3 & \texttt{zenith\_angle} & 31.08 & solar zenith angle (deg) \\
+M3 & \texttt{surface\_solar\_radiation\_downwards\_hourly} & 265.8 & ERA5 incoming solar radiation, this hour \\
+M3 & \texttt{surface\_solar\_radiation\_downwards\_accumulation} & 2239 & ERA5 incoming solar radiation, accumulated over the day \\
+M3 & \texttt{surface\_net\_thermal\_radiation\_hourly} & -41.79 & ERA5 net long-wave radiation, this hour \\
+M3 & \texttt{windspeed\_10m} & 0.8598 & ERA5 wind speed at 10 m (m/s) \\
+M3 & \texttt{u\_component\_of\_wind\_10m} & -0.07895 & ERA5 eastward wind (m/s) \\
+M3 & \texttt{v\_component\_of\_wind\_10m} & -0.8562 & ERA5 northward wind (m/s) \\
+M3 & \texttt{relative\_humidity\_2m} & 86.04 & ERA5 relative humidity (\%) \\
+M3 & \texttt{temperature\_2m} & 23.64 & ERA5 air temperature at 2 m \\
+M3 & \texttt{total\_precipitation\_hourly} & 0.001585 & ERA5 precipitation, this hour \\
+\bottomrule
+\end{longtable}}
+
+\noindent\textbf{Label:} $T_i = 25.26$, $T_j = 23.80$, so
+$\Delta T_{ij} = +1.46$\,\textdegree C. \textbf{Model output} (best learner of each configuration):
+
+\begin{table}[H]\centering\small
+\begin{tabular}{llrrr}
+\toprule
+Config & Learner & $\widehat{\Delta T}_{ij}$ & $\hat T_i = T_j + \widehat{\Delta T}_{ij}$ & error \\
+\midrule
+B0 & -- & +0.00 & 23.80 & -1.46 \\
+B1 & Ridge & +0.25 & 24.05 & -1.21 \\
+M2 & CatBoost & +0.43 & 24.23 & -1.03 \\
+M3 & CatBoost & +0.74 & 24.54 & -0.72 \\
+M3 selected & CatBoost & -0.18 & 23.61 & -1.65 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The same station-hour has 37 reference stations. Averaging their M3 estimates gives
+$\hat T_i = 24.13$ (equal weights) and 24.37 (inverse-distance
+weights), against the true 25.26; copying the mean of the neighbours (B0) gives
+23.42. This row was chosen as typical, not as a good case: its M3 error is the median error of
+day rows at 15:00 with stations 1--3\,km apart. Night example ($i=2558025$, $j=2401090$,
+2024-07-25 02:00:00-04:00, label +0.44\,\textdegree C):
+
+\begin{table}[H]\centering\small
+\begin{tabular}{llrrr}
+\toprule
+Config & Learner & $\widehat{\Delta T}_{ij}$ & $\hat T_i$ & error \\
+\midrule
+B0 & -- & +0.00 & 23.27 & -0.44 \\
+B1 & Ridge & +0.06 & 23.33 & -0.39 \\
+M2 & CatBoost & +0.13 & 23.40 & -0.32 \\
+M3 & CatBoost & +0.18 & 23.45 & -0.26 \\
+M3 selected & CatBoost & -0.30 & 22.97 & -0.75 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{A short look at the data}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/oren_label_distribution.png}
+\caption{Left: the label $\Delta T_{ij}$ by regime (values beyond $\pm6$\,\textdegree C are piled at the edges). Right: its
+spread by hour of day. Hours 7 and 20 fall in both regimes because sunrise and sunset move through the summer.}
+\end{figure}
+\begin{itemize}
+\item Stations differ much more by day than at night: the spread of $\Delta T_{ij}$ is 1.89\,\textdegree C by day
+and 0.98\,\textdegree C at night. 25\% of day rows and 6\%
+of night rows differ by more than 2\,\textdegree C. This spread is exactly the error of B0.
+\item The spread jumps right after sunrise, is largest at 11:00 (2.25\,\textdegree C), stays near
+2\,\textdegree C until about 18:00, and is smallest just before sunrise (7:00, 0.73\,\textdegree C).
+\item Distance matters only weakly: the Spearman correlation between distance and $|\Delta T_{ij}|$ is
+0.03 by day and 0.04 at night. Close stations can still differ a lot,
+which is why B1 (distance + bearing + hour) barely beats B0.
+\item Each station has a stable offset from the rest: its mean $\Delta T$ ranges from -1.66
+to +1.51\,\textdegree C by day and from -0.70 to
++1.26\,\textdegree C at night. Site features (M2) are what can explain this offset for
+a station the model has never seen.
+\end{itemize}
+
+\section{Results}
+\begin{table}[H]\centering\small
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{Day} & \multicolumn{2}{c}{Night} & \multicolumn{2}{c}{Combined} \\
+Config & Best learner & RMSE & MAE & RMSE & MAE & RMSE & MAE \\
+\midrule
+B0 (copy $j$) & -- & 1.892 & 1.373 & 0.982 & 0.694 & 1.569 & 1.082 \\
+B1 & Ridge & 1.872 & 1.371 & 0.985 & 0.698 & 1.556 & 1.083 \\
+M2 & CatBoost & 1.399 & 1.037 & 0.822 & 0.604 & 1.187 & 0.852 \\
+M3 & CatBoost & 1.252 & 0.909 & 0.691 & 0.489 & 1.050 & 0.729 \\
+M3 selected & CatBoost & 1.292 & 0.937 & 0.728 & 0.531 & 1.087 & 0.764 \\
+\bottomrule
+\end{tabular}
+\caption{Pooled pair-level error (\textdegree C), leave-one-station-out. Best learner chosen per configuration and slice.}
+\end{table}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{B1} & \multicolumn{2}{c}{M2} & \multicolumn{2}{c}{M3} \\
+Learner & Day & Night & Day & Night & Day & Night \\
+\midrule
+LightGBM & 1.903 & 1.015 & 1.411 & 0.836 & 1.325 & 0.768 \\
+XGBoost & 2.008 & 1.056 & 1.442 & 0.848 & 1.312 & 0.748 \\
+Ridge & 1.872 & 0.985 & 1.689 & 0.953 & 1.689 & 0.953 \\
+CatBoost & 1.978 & 1.050 & 1.399 & 0.822 & 1.252 & 0.691 \\
+\bottomrule
+\end{tabular}
+\caption{Pooled RMSE (\textdegree C) of every learner.}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/oren_rmse_by_config.png}
+\end{figure}
+
+\noindent What the tables show:
+\begin{itemize}
+\item \textbf{B1 carries no signal.} Distance, bearing and hour cannot beat copying the neighbour: the best B1 (Ridge)
+is 1.872 vs 1.892 for B0 by day, and the tree models do worse than B0
+(best tree 1.903 by day, 1.015 at night), because they fit noise.
+\item \textbf{Site features (M2) give the first big cut}: 0.49\,\textdegree C by day and
+0.16\,\textdegree C at night against B0.
+\item \textbf{Weather (M3) adds a second cut} of 0.15\,\textdegree C by day and
+0.13\,\textdegree C at night. At night this is almost as large as the site-feature gain:
+how strongly two sites differ depends on the night's radiation and humidity.
+\item \textbf{Ridge cannot use the weather}: its M2 and M3 errors are the same
+(1.689 and 1.689 by day). An ERA5 value is identical for the rows $(i,j)$
+and $(j,i)$ while the label changes sign, so any linear term in it cancels out. Weather helps only through interactions
+with the site differences, which the tree models learn. CatBoost is the best learner for M2 and M3 in both regimes.
+\end{itemize}
+
+\subsection*{Decision rule: does M3 beat B1?}
+Best M3 learner against best B1 learner, per regime. Gain = RMSE(B1) $-$ RMSE(M3); positive means M3 is better.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lllllr}
+\toprule
+Slice & Best B1 & Best M3 & Gain [95\% CI] & M3 better & Wilcoxon $p$ \\
+\midrule
+Day & Ridge 1.872 & CatBoost 1.252 & +0.620 [+0.533, +0.712] & 39/39 & 3.6e-12 \\
+Night & Ridge 0.985 & CatBoost 0.691 & +0.293 [+0.224, +0.358] & 37/39 & 1.2e-10 \\
+Combined & Ridge 1.556 & CatBoost 1.050 & +0.506 [+0.440, +0.577] & 39/39 & 3.6e-12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent Day: M3 lowers RMSE by 0.620\,\textdegree C (33\%, 95\% CI 0.533--0.712), better on 39 of 39 stations (significant). Night: M3 lowers RMSE by 0.293\,\textdegree C (30\%, 95\% CI 0.224--0.358), better on 37 of 39 stations (significant). Caveat: the learner is picked on the same results it is reported on, so the best-learner
+numbers are slightly optimistic. The gap between learners is small next to the gap between configurations.
+
+\subsection*{Which features matter}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/oren_top_features.png}
+\caption{Mean built-in importance over the 39 folds. Grey: B1 features; green: site features (M2); coloured: ERA5 (M3).}
+\end{figure}
+\noindent By day the top five are \texttt{surface\_solar\_radiation\_downwards\_hourly}, \texttt{NDMI\_j}, \texttt{NDMI\_i}, \texttt{Albedo\_i}, \texttt{Albedo\_j}; at night \texttt{log\_mw\_i}, \texttt{log\_mw\_j}, \texttt{SVF\_j}, \texttt{relative\_humidity\_2m}, \texttt{SVF\_i}.
+
+\subsection*{Wind}
+\begin{table}[H]\centering\small
+\begin{tabular}{llrrrrr}
+\toprule
+Regime & Wind (ERA5, 10\,m) & Hours & RMSE B0 & RMSE B1 & RMSE M3 & Skill vs B0 \\
+\midrule
+Day & $<2$\,m/s &594 & 2.015 & 1.993 & 1.329 & 0.34 \\
+Day & 2--4\,m/s &242 & 1.614 & 1.598 & 1.081 & 0.33 \\
+Day & $\ge 4$\,m/s &16 & 0.691 & 0.727 & 0.526 & 0.24 \\
+Night & $<2$\,m/s &419 & 0.979 & 0.982 & 0.686 & 0.30 \\
+Night & 2--4\,m/s &203 & 1.022 & 1.021 & 0.724 & 0.29 \\
+Night & $\ge 4$\,m/s &13 & 0.226 & 0.228 & 0.164 & 0.27 \\
+\bottomrule
+\end{tabular}
+\caption{Error by wind speed (Oren's bins). Skill = $1 - \mathrm{RMSE_{M3}}/\mathrm{RMSE_{B0}}$.}
+\end{table}
+\noindent Wind makes stations more alike, so every model's error falls as wind rises. The skill of M3 over B0 stays about
+the same in the low and middle bins, and in equal-size terciles of hours. Wind does not make the remaining offset harder
+to predict. Few hours reach 4\,m/s, so the high bin is thin.
+
+\subsection*{Worst cases (hypotheses, not yet tested)}
+\begin{itemize}
+\item The worst day errors are one station at one hour: station 2558026 at 16:00 on 5 July 2024 reads 11--14\,\textdegree C
+above every reference. That looks like a sensor artefact or a very local heat source, not a micro-climate offset.
+\item The worst night errors are at 20:00 on 29 August 2024, right after sunset: station 2503418 is 5--6\,\textdegree C
+cooler than its partners. This fits a local shower or gust front, which one ERA5 cell for all of Durham cannot see.
+\item Some stations carry a steady bias: 2799158 (impervious, unshaded) is 1.5\,\textdegree C cooler by day than M3
+expects. It may be shaded by something the sky-view factor misses.
+\end{itemize}
+
+\subsection*{Feature selection on M3}
+Correlated features ($|\rho|>0.8$) were grouped, groups weaker than random probe features were dropped, and the rest were
+removed one at a time (backward elimination, 1-SE rule), repeated with 3 seeds; a group is kept if at least 2 seeds keep it.
+The selected set was then re-run under the full leave-one-station-out with all learners.
+\begin{itemize}
+\item \textbf{Day}: 23 of 37 features kept, pooled RMSE 1.292 vs 1.252 for the full M3. Kept: \texttt{hour\_sin}, \texttt{hour\_cos}, \texttt{SVF\_j}, \texttt{NDBI\_i}, \texttt{NDBI\_j}, \texttt{NDVI\_i}, \texttt{NDVI\_j}, \texttt{Albedo\_i}, \texttt{Albedo\_j}, \texttt{NDMI\_i}, \texttt{NDMI\_j}, \texttt{dNDMI}, \texttt{log\_mw\_j}, \texttt{ESA\_50\_i}, \texttt{ESA\_50\_j}, \texttt{delev}, \texttt{zenith\_angle}, \texttt{surface\_solar\_radiation\_downwards\_hourly}, \texttt{surface\_solar\_radiation\_downwards\_accumulation}, \texttt{surface\_net\_thermal\_radiation\_hourly}, \texttt{windspeed\_10m}, \texttt{relative\_humidity\_2m}, \texttt{total\_precipitation\_hourly}.
+\item \textbf{Night}: 7 of 30 features kept, pooled RMSE 0.728 vs 0.691 for the full M3. Kept: \texttt{NDBI\_j}, \texttt{NDVI\_j}, \texttt{dNDVI}, \texttt{log\_mw\_i}, \texttt{log\_mw\_j}, \texttt{surface\_net\_thermal\_radiation\_hourly}, \texttt{surface\_thermal\_radiation\_downwards\_hourly}.
+\end{itemize}
+\noindent With the best learner the reduced set is a little worse than the full M3, so Oren's full lists are kept for
+the main result. The night set shrinks to 7 features with only a small loss, which says most night signal sits in
+vegetation, built-up, road distance and long-wave radiation. The selected set is chosen on the same stations it is scored
+on, so its score is optimistic.
+
+\subsection*{Next stage: estimating a station from all its neighbours}
+$\hat T_{q,t} = \sum_j w_{qj}\,(T_{j,t} + \widehat{\Delta T}_{qj,t})$ over every other station $j$ reporting at hour $t$.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{llrr}
+\toprule
+Regime & Pair model & Equal weights & Inverse-distance \\
+\midrule
+Day & B0 (copy neighbours) & 1.354 & 1.330 \\
+Day & best B1 & 1.346 & 1.326 \\
+Day & best M3 & 1.113 & 1.096 \\
+Night & B0 (copy neighbours) & 0.703 & 0.683 \\
+Night & best B1 & 0.709 & 0.690 \\
+Night & best M3 & 0.629 & 0.615 \\
+\bottomrule
+\end{tabular}
+\caption{RMSE (\textdegree C) of the estimated temperature of the held-out station.}
+\end{table}
+\noindent Averaging over all neighbours already removes much of the B0 error, because the neighbours' offsets partly
+cancel. M3 still lowers the error further, mostly by day. Inverse-distance weights are slightly better than equal weights.
+The next step is to compare these with Kriging and attention weights.
+
+\end{document}

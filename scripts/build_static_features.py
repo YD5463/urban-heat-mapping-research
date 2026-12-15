@@ -30,6 +30,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from city_config import get_city  # noqa: E402
+from coastal_features import compute_coastal_features  # noqa: E402
 from morphology_features import build_synthetic_dsm, compute_morphology_features  # noqa: E402
 from roof_features import compute_roof_features  # noqa: E402
 from shadow_features import compute_shadow_features_dynamic  # noqa: E402
@@ -174,29 +175,47 @@ def _load_buildings(city) -> gpd.GeoDataFrame:
     return gdf.to_crs(city.crs)
 
 
-def _load_wind_series(city) -> tuple[pd.DatetimeIndex, pd.Series, pd.Series]:
-    """ERA5 u/v -> meteorological "from" wind direction, one row per hour
-    (ERA5-Land's ~9km cells make every sensor's value for a given hour
-    effectively identical; averaging across sensors is a harmless tie-break).
-    Restricted to the DYNAMIC_WEEK_* window."""
-    era5_path = REPO_ROOT / "data/processed/ERA5_everyday_merged.csv"
-    if not era5_path.exists():
-        raise FileNotFoundError(f"{era5_path} missing - run scripts/download_data.sh first")
-    df = pd.read_csv(era5_path, usecols=[
-        "edt_datetime", "u_component_of_wind_10m", "v_component_of_wind_10m", "windspeed_10m",
-    ])
-    df["edt_datetime"] = pd.to_datetime(df["edt_datetime"])
-    hourly = df.groupby("edt_datetime")[
-        ["u_component_of_wind_10m", "v_component_of_wind_10m", "windspeed_10m"]
-    ].mean().dropna()
+def _load_wind_series(city) -> tuple[pd.DatetimeIndex, pd.Series, pd.Series] | None:
+    """u/v -> meteorological "from" wind direction, one row per hour, read
+    from whichever hourly series this city registers in
+    city_config.py::wind_source_path (Durham: ERA5-Land, averaged across
+    sensors since its ~9km cells make every sensor's value for a given hour
+    effectively identical; Ramat Gan: a single real IMS station, see
+    scripts/fetch_ims_ramat_gan.py -- also city-wide by construction, just
+    for a documented reason: one small city, not grid-cell coarseness).
+    Restricted to the city's DYNAMIC_WEEK_* window. Returns None if this
+    city has no wind_source_path registered."""
+    if city.wind_source_path is None:
+        return None
+    path = REPO_ROOT / city.wind_source_path
+    if not path.exists():
+        raise FileNotFoundError(f"{path} missing - run its fetch script first")
+
+    if path.suffix == ".csv":
+        df = pd.read_csv(path, usecols=[
+            "edt_datetime", "u_component_of_wind_10m", "v_component_of_wind_10m", "windspeed_10m",
+        ])
+        df["edt_datetime"] = pd.to_datetime(df["edt_datetime"])
+        hourly = df.groupby("edt_datetime")[
+            ["u_component_of_wind_10m", "v_component_of_wind_10m", "windspeed_10m"]
+        ].mean().dropna()
+    else:
+        df = pd.read_parquet(path, columns=[
+            "time_local", "u_component_of_wind_10m", "v_component_of_wind_10m", "windspeed_10m",
+        ])
+        hourly = df.set_index("time_local")[
+            ["u_component_of_wind_10m", "v_component_of_wind_10m", "windspeed_10m"]
+        ].dropna()
+
     hourly.index = hourly.index.tz_localize(city.tz, ambiguous="NaT", nonexistent="shift_forward")
     hourly = hourly[~hourly.index.isna()]
 
-    week_start = pd.Timestamp(DYNAMIC_WEEK_START, tz=city.tz)
+    week_start_str = city.dynamic_week_start or DYNAMIC_WEEK_START
+    week_start = pd.Timestamp(week_start_str, tz=city.tz)
     week_mask = (hourly.index >= week_start) & (hourly.index < week_start + pd.Timedelta(hours=DYNAMIC_WEEK_HOURS))
     hourly = hourly.loc[week_mask]
     if hourly.empty:
-        raise ValueError(f"no ERA5 rows in the {DYNAMIC_WEEK_HOURS}h window starting {DYNAMIC_WEEK_START}")
+        raise ValueError(f"no wind rows in the {DYNAMIC_WEEK_HOURS}h window starting {week_start_str}")
 
     times_utc = pd.DatetimeIndex(hourly.index).tz_convert("UTC")
     u, v = hourly["u_component_of_wind_10m"].values, hourly["v_component_of_wind_10m"].values
@@ -235,35 +254,53 @@ def build_static_features(city_name: str) -> pd.DataFrame:
     print("roof features (R2, S2-RGB stand-in - GOOGLE_MAPS_API_KEY not set in this environment)...")
     roof = compute_roof_features(city, sensors, buildings, rgb_path)
 
-    print("loading ERA5 wind series for the dynamic-feature week...")
-    times_utc, wind_dir_deg, wind_speed_ms = _load_wind_series(city)
+    coastline_path = REPO_ROOT / city.raw_geo_dir / "coastline.geojson"
+    if coastline_path.exists():
+        print("coastal-distance / sea-breeze-exposure features...")
+        coastline = gpd.read_file(coastline_path).to_crs(city.crs)
+        coastal = compute_coastal_features(city, sensors, coastline.geometry.union_all())
+    else:
+        coastal = pd.DataFrame(index=sensors.index)
 
-    print(f"wind features for {len(times_utc)}h x {len(sensors)} sensors...")
-    wind = compute_wind_features_dynamic(
-        city, sensors, times_utc, wind_dir_deg, wind_speed_ms, buildings, ndvi_path, z0=morph["z0"],
-    )
+    print(f"loading wind series for the dynamic-feature week ({city.wind_source_path})...")
+    wind_series = _load_wind_series(city)
 
-    print("shadow features (per-sensor local DSM, same reasoning as the SVF fix in morphology_features.py)...")
-    bld_sindex = buildings.sindex
-    shadow_parts = []
-    shadow_radius_m = 200.0  # matches compute_shadow_features_dynamic's default max_dist_m
-    for sensor_id, geom in zip(sensors.index, sensors.geometry):
-        local_bounds = (geom.x - shadow_radius_m, geom.y - shadow_radius_m,
-                         geom.x + shadow_radius_m, geom.y + shadow_radius_m)
-        local_buildings = buildings.iloc[list(bld_sindex.intersection(local_bounds))]
-        dsm, dsm_transform, _ = build_synthetic_dsm(
-            city, local_bounds, resolution_m=1.0, dem_path=dem_path_4326,
-            buildings=local_buildings, canopy_path=canopy_path,
+    if wind_series is None:
+        print(f"skipping dynamic wind/shadow features - no wind_source_path registered for {city.name}")
+        dynamic = pd.DataFrame()
+        dynamic_summary = pd.DataFrame(index=sensors.index)
+    else:
+        times_utc, wind_dir_deg, wind_speed_ms = wind_series
+
+        print(f"wind features for {len(times_utc)}h x {len(sensors)} sensors...")
+        wind = compute_wind_features_dynamic(
+            city, sensors, times_utc, wind_dir_deg, wind_speed_ms, buildings, ndvi_path, z0=morph["z0"],
         )
-        one_sensor = sensors.loc[[sensor_id]]
-        shadow_parts.append(compute_shadow_features_dynamic(city, one_sensor, times_utc, dsm, dsm_transform))
-    shadow = pd.concat(shadow_parts)
 
-    dynamic = wind.join(shadow, how="outer")
-    dynamic_summary = dynamic.groupby("Sensor_ID").mean(numeric_only=True)
-    dynamic_summary.columns = [f"{c}_mean" for c in dynamic_summary.columns]
+        print("shadow features (per-sensor local DSM, same reasoning as the SVF fix in morphology_features.py)...")
+        bld_sindex = buildings.sindex
+        shadow_parts = []
+        shadow_radius_m = 200.0  # matches compute_shadow_features_dynamic's default max_dist_m
+        for sensor_id, geom in zip(sensors.index, sensors.geometry):
+            local_bounds = (geom.x - shadow_radius_m, geom.y - shadow_radius_m,
+                             geom.x + shadow_radius_m, geom.y + shadow_radius_m)
+            local_buildings = buildings.iloc[list(bld_sindex.intersection(local_bounds))]
+            dsm, dsm_transform, _ = build_synthetic_dsm(
+                city, local_bounds, resolution_m=1.0, dem_path=dem_path_4326,
+                buildings=local_buildings, canopy_path=canopy_path,
+            )
+            one_sensor = sensors.loc[[sensor_id]]
+            shadow_parts.append(compute_shadow_features_dynamic(city, one_sensor, times_utc, dsm, dsm_transform))
+        shadow = pd.concat(shadow_parts)
 
-    static = terrain.join(morph, how="outer").join(roof, how="outer").join(dynamic_summary, how="outer")
+        dynamic = wind.join(shadow, how="outer")
+        dynamic_summary = dynamic.groupby("Sensor_ID").mean(numeric_only=True)
+        dynamic_summary.columns = [f"{c}_mean" for c in dynamic_summary.columns]
+
+    static = (
+        terrain.join(morph, how="outer").join(roof, how="outer")
+        .join(coastal, how="outer").join(dynamic_summary, how="outer")
+    )
     static.index.name = "Sensor_ID"
 
     out_path = REPO_ROOT / city.processed_geo_path
@@ -271,9 +308,10 @@ def build_static_features(city_name: str) -> pd.DataFrame:
     static.to_parquet(out_path)
     print(f"wrote {static.shape} to {out_path.relative_to(REPO_ROOT)}")
 
-    dynamic_out = out_path.with_name(out_path.stem + "_dynamic.parquet")
-    dynamic.reset_index().to_parquet(dynamic_out)
-    print(f"wrote per-hour dynamic table {dynamic.shape} to {dynamic_out.relative_to(REPO_ROOT)}")
+    if not dynamic.empty:
+        dynamic_out = out_path.with_name(out_path.stem + "_dynamic.parquet")
+        dynamic.reset_index().to_parquet(dynamic_out)
+        print(f"wrote per-hour dynamic table {dynamic.shape} to {dynamic_out.relative_to(REPO_ROOT)}")
 
     return static
 

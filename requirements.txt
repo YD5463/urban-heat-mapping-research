@@ -33,3 +33,10 @@ pystac-client
 planetary-computer
 osmnx
 py3dep
+# Pairs experiment (notebooks 13-15): TabNet deep tabular model. CPU-only torch:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch
+pytorch-tabnet
+# Oren pairwise LOSO experiment (notebook 16)
+lightgbm==4.7.0
+catboost==1.2.10

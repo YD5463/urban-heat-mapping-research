@@ -1,0 +1,1601 @@
+{
+ "N": {
+  "stations": 39,
+  "pairs_ordered": 1482,
+  "period": [
+   "2024-07-01",
+   "2024-08-31"
+  ],
+  "hours": {
+   "day": 852,
+   "night": 635
+  },
+  "rows": {
+   "day": 1178810,
+   "night": 880730
+  },
+  "n_train": 300000,
+  "learners_done": [
+   "lgbm",
+   "xgb",
+   "ridge",
+   "catboost"
+  ],
+  "features": {
+   "day": {
+    "B0": [],
+    "B1": [
+     "dist_m",
+     "bearing_sin",
+     "bearing_cos",
+     "hour_sin",
+     "hour_cos"
+    ],
+    "M2": [
+     "dist_m",
+     "bearing_sin",
+     "bearing_cos",
+     "hour_sin",
+     "hour_cos",
+     "SVF_i",
+     "SVF_j",
+     "dSVF",
+     "NDBI_i",
+     "NDBI_j",
+     "dNDBI",
+     "NDVI_i",
+     "NDVI_j",
+     "dNDVI",
+     "Albedo_i",
+     "Albedo_j",
+     "dAlbedo",
+     "NDMI_i",
+     "NDMI_j",
+     "dNDMI",
+     "log_mw_i",
+     "log_mw_j",
+     "dlog_mw",
+     "ESA_50_i",
+     "ESA_50_j",
+     "same_landcover",
+     "delev"
+    ],
+    "M3": [
+     "dist_m",
+     "bearing_sin",
+     "bearing_cos",
+     "hour_sin",
+     "hour_cos",
+     "SVF_i",
+     "SVF_j",
+     "dSVF",
+     "NDBI_i",
+     "NDBI_j",
+     "dNDBI",
+     "NDVI_i",
+     "NDVI_j",
+     "dNDVI",
+     "Albedo_i",
+     "Albedo_j",
+     "dAlbedo",
+     "NDMI_i",
+     "NDMI_j",
+     "dNDMI",
+     "log_mw_i",
+     "log_mw_j",
+     "dlog_mw",
+     "ESA_50_i",
+     "ESA_50_j",
+     "same_landcover",
+     "delev",
+     "zenith_angle",
+     "surface_solar_radiation_downwards_hourly",
+     "surface_solar_radiation_downwards_accumulation",
+     "surface_net_thermal_radiation_hourly",
+     "windspeed_10m",
+     "u_component_of_wind_10m",
+     "v_component_of_wind_10m",
+     "relative_humidity_2m",
+     "temperature_2m",
+     "total_precipitation_hourly"
+    ]
+   },
+   "night": {
+    "B0": [],
+    "B1": [
+     "dist_m",
+     "bearing_sin",
+     "bearing_cos",
+     "hour_sin",
+     "hour_cos"
+    ],
+    "M2": [
+     "dist_m",
+     "bearing_sin",
+     "bearing_cos",
+     "hour_sin",
+     "hour_cos",
+     "SVF_i",
+     "SVF_j",
+     "dSVF",
+     "NDBI_i",
+     "NDBI_j",
+     "dNDBI",
+     "NDVI_i",
+     "NDVI_j",
+     "dNDVI",
+     "log_mw_i",
+     "log_mw_j",
+     "dlog_mw",
+     "ESA_50_i",
+     "ESA_50_j",
+     "same_landcover",
+     "delev"
+    ],
+    "M3": [
+     "dist_m",
+     "bearing_sin",
+     "bearing_cos",
+     "hour_sin",
+     "hour_cos",
+     "SVF_i",
+     "SVF_j",
+     "dSVF",
+     "NDBI_i",
+     "NDBI_j",
+     "dNDBI",
+     "NDVI_i",
+     "NDVI_j",
+     "dNDVI",
+     "log_mw_i",
+     "log_mw_j",
+     "dlog_mw",
+     "ESA_50_i",
+     "ESA_50_j",
+     "same_landcover",
+     "delev",
+     "surface_net_thermal_radiation_hourly",
+     "surface_thermal_radiation_downwards_hourly",
+     "surface_solar_radiation_downwards_accumulation",
+     "windspeed_10m",
+     "u_component_of_wind_10m",
+     "v_component_of_wind_10m",
+     "relative_humidity_2m",
+     "temperature_2m",
+     "total_precipitation_hourly"
+    ]
+   }
+  },
+  "selected": {
+   "day": [
+    "hour_sin",
+    "hour_cos",
+    "SVF_j",
+    "NDBI_i",
+    "NDBI_j",
+    "NDVI_i",
+    "NDVI_j",
+    "Albedo_i",
+    "Albedo_j",
+    "NDMI_i",
+    "NDMI_j",
+    "dNDMI",
+    "log_mw_j",
+    "ESA_50_i",
+    "ESA_50_j",
+    "delev",
+    "zenith_angle",
+    "surface_solar_radiation_downwards_hourly",
+    "surface_solar_radiation_downwards_accumulation",
+    "surface_net_thermal_radiation_hourly",
+    "windspeed_10m",
+    "relative_humidity_2m",
+    "total_precipitation_hourly"
+   ],
+   "night": [
+    "NDBI_j",
+    "NDVI_j",
+    "dNDVI",
+    "log_mw_i",
+    "log_mw_j",
+    "surface_net_thermal_radiation_hourly",
+    "surface_thermal_radiation_downwards_hourly"
+   ]
+  }
+ },
+ "data": {
+  "day": {
+   "mean": 1.1390923759790894e-09,
+   "std": 1.891718864440918,
+   "p05": -3.185185194015503,
+   "p95": 3.185185194015503,
+   "share_abs_gt2": 0.245428864702539,
+   "rho_dist_absdT": 0.030788303930726537,
+   "rms_by_dist": {
+    "<1 km": 1.7139891386032104,
+    "1-2 km": 1.63947594165802,
+    "2-4 km": 1.808987021446228,
+    "4-8 km": 1.9519572257995605,
+    ">8 km": 1.8859601020812988
+   },
+   "std_by_hour": {
+    "7": 0.7338961362838745,
+    "8": 1.0173401832580566,
+    "9": 1.8201736211776733,
+    "10": 2.2278265953063965,
+    "11": 2.2514684200286865,
+    "12": 2.2156567573547363,
+    "13": 2.044602632522583,
+    "14": 1.957013726234436,
+    "15": 1.9018226861953735,
+    "16": 2.0553841590881348,
+    "17": 2.1685755252838135,
+    "18": 2.096484422683716,
+    "19": 1.7629485130310059,
+    "20": 1.3076008558273315
+   },
+   "station_mean_offset_range": [
+    -1.6556012630462646,
+    1.5091670751571655
+   ],
+   "warmest_station": 2799139,
+   "coolest_station": 2953663,
+   "T_mean": 27.788658142089844
+  },
+  "night": {
+   "mean": -1.2993871256750111e-10,
+   "std": 0.9823950529098511,
+   "p05": -1.6296296119689941,
+   "p95": 1.6296296119689941,
+   "share_abs_gt2": 0.060661042544253065,
+   "rho_dist_absdT": 0.04322267765588875,
+   "rms_by_dist": {
+    "<1 km": 1.044585108757019,
+    "1-2 km": 1.0403223037719727,
+    "2-4 km": 0.9114751219749451,
+    "4-8 km": 0.9744866490364075,
+    ">8 km": 0.9948846697807312
+   },
+   "std_by_hour": {
+    "0": 1.0015183687210083,
+    "1": 0.9434570074081421,
+    "2": 0.8795766234397888,
+    "3": 0.837863028049469,
+    "4": 0.8124011754989624,
+    "5": 0.7790685296058655,
+    "6": 0.7514570355415344,
+    "20": 1.5763983726501465,
+    "21": 1.2234245538711548,
+    "22": 1.1607179641723633,
+    "23": 1.085888385772705
+   },
+   "station_mean_offset_range": [
+    -0.7014128565788269,
+    1.2622743844985962
+   ],
+   "warmest_station": 2974173,
+   "coolest_station": 2799158,
+   "T_mean": 23.46565055847168
+  },
+  "all_std_by_hour": {
+   "0": 1.0015183687210083,
+   "1": 0.9434570074081421,
+   "2": 0.8795766234397888,
+   "3": 0.837863028049469,
+   "4": 0.8124011754989624,
+   "5": 0.7790685296058655,
+   "6": 0.7514570355415344,
+   "7": 0.7338961362838745,
+   "8": 1.0173401832580566,
+   "9": 1.8201736211776733,
+   "10": 2.2278265953063965,
+   "11": 2.2514684200286865,
+   "12": 2.2156567573547363,
+   "13": 2.044602632522583,
+   "14": 1.957013726234436,
+   "15": 1.9018226861953735,
+   "16": 2.0553841590881348,
+   "17": 2.1685755252838135,
+   "18": 2.096484422683716,
+   "19": 1.7629485130310059,
+   "20": 1.3860920667648315,
+   "21": 1.2234245538711548,
+   "22": 1.1607179641723633,
+   "23": 1.085888385772705
+  }
+ },
+ "accuracy": [
+  {
+   "slice": "Day",
+   "config": "B0",
+   "learner": "-",
+   "RMSE": 1.891718864440918,
+   "MAE": 1.3727549314498901
+  },
+  {
+   "slice": "Day",
+   "config": "B1",
+   "learner": "lgbm",
+   "RMSE": 1.902806043624878,
+   "MAE": 1.4090768098831177
+  },
+  {
+   "slice": "Day",
+   "config": "B1",
+   "learner": "xgb",
+   "RMSE": 2.008147954940796,
+   "MAE": 1.5042729377746582
+  },
+  {
+   "slice": "Day",
+   "config": "B1",
+   "learner": "ridge",
+   "RMSE": 1.872032642364502,
+   "MAE": 1.3712050914764404
+  },
+  {
+   "slice": "Day",
+   "config": "B1",
+   "learner": "catboost",
+   "RMSE": 1.977723479270935,
+   "MAE": 1.4771349430084229
+  },
+  {
+   "slice": "Day",
+   "config": "M2",
+   "learner": "lgbm",
+   "RMSE": 1.4110114574432373,
+   "MAE": 1.04340660572052
+  },
+  {
+   "slice": "Day",
+   "config": "M2",
+   "learner": "xgb",
+   "RMSE": 1.4420305490493774,
+   "MAE": 1.0743064880371094
+  },
+  {
+   "slice": "Day",
+   "config": "M2",
+   "learner": "ridge",
+   "RMSE": 1.689011812210083,
+   "MAE": 1.2585703134536743
+  },
+  {
+   "slice": "Day",
+   "config": "M2",
+   "learner": "catboost",
+   "RMSE": 1.3989357948303223,
+   "MAE": 1.0372167825698853
+  },
+  {
+   "slice": "Day",
+   "config": "M3",
+   "learner": "lgbm",
+   "RMSE": 1.32478928565979,
+   "MAE": 0.9629221558570862
+  },
+  {
+   "slice": "Day",
+   "config": "M3",
+   "learner": "xgb",
+   "RMSE": 1.3115601539611816,
+   "MAE": 0.9569498300552368
+  },
+  {
+   "slice": "Day",
+   "config": "M3",
+   "learner": "ridge",
+   "RMSE": 1.689178705215454,
+   "MAE": 1.258687138557434
+  },
+  {
+   "slice": "Day",
+   "config": "M3",
+   "learner": "catboost",
+   "RMSE": 1.2523928880691528,
+   "MAE": 0.9088121652603149
+  },
+  {
+   "slice": "Day",
+   "config": "M3sel",
+   "learner": "lgbm",
+   "RMSE": 1.3465691804885864,
+   "MAE": 0.978378176689148
+  },
+  {
+   "slice": "Day",
+   "config": "M3sel",
+   "learner": "xgb",
+   "RMSE": 1.3232951164245605,
+   "MAE": 0.9695769548416138
+  },
+  {
+   "slice": "Day",
+   "config": "M3sel",
+   "learner": "ridge",
+   "RMSE": 1.668274164199829,
+   "MAE": 1.2438304424285889
+  },
+  {
+   "slice": "Day",
+   "config": "M3sel",
+   "learner": "catboost",
+   "RMSE": 1.29232656955719,
+   "MAE": 0.9374478459358215
+  },
+  {
+   "slice": "Night",
+   "config": "B0",
+   "learner": "-",
+   "RMSE": 0.9823950529098511,
+   "MAE": 0.6939556002616882
+  },
+  {
+   "slice": "Night",
+   "config": "B1",
+   "learner": "lgbm",
+   "RMSE": 1.014729619026184,
+   "MAE": 0.7355203628540039
+  },
+  {
+   "slice": "Night",
+   "config": "B1",
+   "learner": "xgb",
+   "RMSE": 1.0562077760696411,
+   "MAE": 0.7810429930686951
+  },
+  {
+   "slice": "Night",
+   "config": "B1",
+   "learner": "ridge",
+   "RMSE": 0.9845696091651917,
+   "MAE": 0.698150634765625
+  },
+  {
+   "slice": "Night",
+   "config": "B1",
+   "learner": "catboost",
+   "RMSE": 1.0500701665878296,
+   "MAE": 0.7771599888801575
+  },
+  {
+   "slice": "Night",
+   "config": "M2",
+   "learner": "lgbm",
+   "RMSE": 0.8361696600914001,
+   "MAE": 0.6142733693122864
+  },
+  {
+   "slice": "Night",
+   "config": "M2",
+   "learner": "xgb",
+   "RMSE": 0.8482356667518616,
+   "MAE": 0.6222234964370728
+  },
+  {
+   "slice": "Night",
+   "config": "M2",
+   "learner": "ridge",
+   "RMSE": 0.9529290199279785,
+   "MAE": 0.6983879804611206
+  },
+  {
+   "slice": "Night",
+   "config": "M2",
+   "learner": "catboost",
+   "RMSE": 0.8218677639961243,
+   "MAE": 0.60381680727005
+  },
+  {
+   "slice": "Night",
+   "config": "M3",
+   "learner": "lgbm",
+   "RMSE": 0.767910897731781,
+   "MAE": 0.5463929772377014
+  },
+  {
+   "slice": "Night",
+   "config": "M3",
+   "learner": "xgb",
+   "RMSE": 0.7477169632911682,
+   "MAE": 0.5318138003349304
+  },
+  {
+   "slice": "Night",
+   "config": "M3",
+   "learner": "ridge",
+   "RMSE": 0.9528430700302124,
+   "MAE": 0.6983763575553894
+  },
+  {
+   "slice": "Night",
+   "config": "M3",
+   "learner": "catboost",
+   "RMSE": 0.6912844777107239,
+   "MAE": 0.48924463987350464
+  },
+  {
+   "slice": "Night",
+   "config": "M3sel",
+   "learner": "lgbm",
+   "RMSE": 0.7380926012992859,
+   "MAE": 0.5350965857505798
+  },
+  {
+   "slice": "Night",
+   "config": "M3sel",
+   "learner": "xgb",
+   "RMSE": 0.7887696027755737,
+   "MAE": 0.5616520047187805
+  },
+  {
+   "slice": "Night",
+   "config": "M3sel",
+   "learner": "ridge",
+   "RMSE": 0.9302060008049011,
+   "MAE": 0.6697742342948914
+  },
+  {
+   "slice": "Night",
+   "config": "M3sel",
+   "learner": "catboost",
+   "RMSE": 0.7280703186988831,
+   "MAE": 0.5314381122589111
+  },
+  {
+   "slice": "Combined",
+   "config": "B0",
+   "learner": "-",
+   "RMSE": 1.5687503814697266,
+   "MAE": 1.08247709274292
+  },
+  {
+   "slice": "Combined",
+   "config": "B1",
+   "learner": "lgbm",
+   "RMSE": 1.5851411819458008,
+   "MAE": 1.121040940284729
+  },
+  {
+   "slice": "Combined",
+   "config": "B1",
+   "learner": "xgb",
+   "RMSE": 1.6688958406448364,
+   "MAE": 1.1949950456619263
+  },
+  {
+   "slice": "Combined",
+   "config": "B1",
+   "learner": "ridge",
+   "RMSE": 1.5557628870010376,
+   "MAE": 1.0833839178085327
+  },
+  {
+   "slice": "Combined",
+   "config": "B1",
+   "learner": "catboost",
+   "RMSE": 1.6462913751602173,
+   "MAE": 1.1778017282485962
+  },
+  {
+   "slice": "Combined",
+   "config": "M2",
+   "learner": "lgbm",
+   "RMSE": 1.1993942260742188,
+   "MAE": 0.8598945736885071
+  },
+  {
+   "slice": "Combined",
+   "config": "M2",
+   "learner": "xgb",
+   "RMSE": 1.2238837480545044,
+   "MAE": 0.8809802532196045
+  },
+  {
+   "slice": "Combined",
+   "config": "M2",
+   "learner": "ridge",
+   "RMSE": 1.4216700792312622,
+   "MAE": 1.019017219543457
+  },
+  {
+   "slice": "Combined",
+   "config": "M2",
+   "learner": "catboost",
+   "RMSE": 1.1870065927505493,
+   "MAE": 0.8518800139427185
+  },
+  {
+   "slice": "Combined",
+   "config": "M3",
+   "learner": "lgbm",
+   "RMSE": 1.1210309267044067,
+   "MAE": 0.7847999930381775
+  },
+  {
+   "slice": "Combined",
+   "config": "M3",
+   "learner": "xgb",
+   "RMSE": 1.106191635131836,
+   "MAE": 0.7751470804214478
+  },
+  {
+   "slice": "Combined",
+   "config": "M3",
+   "learner": "ridge",
+   "RMSE": 1.421759009361267,
+   "MAE": 1.0190789699554443
+  },
+  {
+   "slice": "Combined",
+   "config": "M3",
+   "learner": "catboost",
+   "RMSE": 1.0498114824295044,
+   "MAE": 0.7293906807899475
+  },
+  {
+   "slice": "Combined",
+   "config": "M3sel",
+   "learner": "lgbm",
+   "RMSE": 1.1273013353347778,
+   "MAE": 0.7888156771659851
+  },
+  {
+   "slice": "Combined",
+   "config": "M3sel",
+   "learner": "xgb",
+   "RMSE": 1.12620210647583,
+   "MAE": 0.7951342463493347
+  },
+  {
+   "slice": "Combined",
+   "config": "M3sel",
+   "learner": "ridge",
+   "RMSE": 1.401070237159729,
+   "MAE": 0.998344361782074
+  },
+  {
+   "slice": "Combined",
+   "config": "M3sel",
+   "learner": "catboost",
+   "RMSE": 1.0874720811843872,
+   "MAE": 0.7638241648674011
+  }
+ ],
+ "best": {
+  "Combined|B0": "B0",
+  "Combined|B1": "B1|ridge",
+  "Combined|M2": "M2|catboost",
+  "Combined|M3": "M3|catboost",
+  "Combined|M3sel": "M3sel|catboost",
+  "Day|B0": "B0",
+  "Day|B1": "B1|ridge",
+  "Day|M2": "M2|catboost",
+  "Day|M3": "M3|catboost",
+  "Day|M3sel": "M3sel|catboost",
+  "Night|B0": "B0",
+  "Night|B1": "B1|ridge",
+  "Night|M2": "M2|catboost",
+  "Night|M3": "M3|catboost",
+  "Night|M3sel": "M3sel|catboost"
+ },
+ "decision": {
+  "Day": {
+   "M3": "M3|catboost",
+   "B1": "B1|ridge",
+   "RMSE_M3": 1.2523929176987514,
+   "RMSE_B1": 1.872032694042213,
+   "gain": 0.6196397763434616,
+   "gain_ci": [
+    0.5329074274285215,
+    0.7124668976974629
+   ],
+   "stations_M3_better": 39,
+   "wilcoxon_p": 3.637978807091713e-12,
+   "significant": true
+  },
+  "Night": {
+   "M3": "M3|catboost",
+   "B1": "B1|ridge",
+   "RMSE_M3": 0.6912845095756205,
+   "RMSE_B1": 0.984569557939924,
+   "gain": 0.29328504836430347,
+   "gain_ci": [
+    0.22411138707535477,
+    0.3580494181996698
+   ],
+   "stations_M3_better": 37,
+   "wilcoxon_p": 1.2005330063402653e-10,
+   "significant": true
+  },
+  "Combined": {
+   "M3": "M3|catboost",
+   "B1": "B1|ridge",
+   "RMSE_M3": 1.0498114809350543,
+   "RMSE_B1": 1.5557628814983908,
+   "gain": 0.5059514005633365,
+   "gain_ci": [
+    0.44044913499666327,
+    0.5769310402451845
+   ],
+   "stations_M3_better": 39,
+   "wilcoxon_p": 3.637978807091713e-12,
+   "significant": true
+  }
+ },
+ "wind": [
+  {
+   "regime": "day",
+   "scheme": "oren_bin",
+   "bin": "high (>=4 m/s)",
+   "rows": 23712,
+   "hours": 16,
+   "RMSE_B0": 0.6914054155349731,
+   "RMSE_B1": 0.7271719574928284,
+   "RMSE_M3": 0.5255386829376221,
+   "skill_vs_B0": 0.23989793668163872
+  },
+  {
+   "regime": "day",
+   "scheme": "oren_bin",
+   "bin": "low (<2 m/s)",
+   "rows": 823594,
+   "hours": 594,
+   "RMSE_B0": 2.0147390365600586,
+   "RMSE_B1": 1.9933018684387207,
+   "RMSE_M3": 1.3291510343551636,
+   "skill_vs_B0": 0.34028625532339896
+  },
+  {
+   "regime": "day",
+   "scheme": "oren_bin",
+   "bin": "mid (2-4 m/s)",
+   "rows": 331504,
+   "hours": 242,
+   "RMSE_B0": 1.614445686340332,
+   "RMSE_B1": 1.5977472066879272,
+   "RMSE_M3": 1.0810297727584839,
+   "skill_vs_B0": 0.3304018946533961
+  },
+  {
+   "regime": "day",
+   "scheme": "tercile",
+   "bin": "T1 (<1.3)",
+   "rows": 393506,
+   "hours": 284,
+   "RMSE_B0": 2.096889019012451,
+   "RMSE_B1": 2.0730466842651367,
+   "RMSE_M3": 1.384708285331726,
+   "skill_vs_B0": 0.33963682733010503
+  },
+  {
+   "regime": "day",
+   "scheme": "tercile",
+   "bin": "T2 (1.3-1.9)",
+   "rows": 395242,
+   "hours": 284,
+   "RMSE_B0": 1.9356095790863037,
+   "RMSE_B1": 1.9151878356933594,
+   "RMSE_M3": 1.263861894607544,
+   "skill_vs_B0": 0.3470470965512866
+  },
+  {
+   "regime": "day",
+   "scheme": "tercile",
+   "bin": "T3 (>=1.9)",
+   "rows": 390062,
+   "hours": 284,
+   "RMSE_B0": 1.6071144342422485,
+   "RMSE_B1": 1.593386173248291,
+   "RMSE_M3": 1.0896037817001343,
+   "skill_vs_B0": 0.322012323152408
+  },
+  {
+   "regime": "night",
+   "scheme": "oren_bin",
+   "bin": "high (>=4 m/s)",
+   "rows": 19266,
+   "hours": 13,
+   "RMSE_B0": 0.2264261245727539,
+   "RMSE_B1": 0.2275104820728302,
+   "RMSE_M3": 0.16433380544185638,
+   "skill_vs_B0": 0.27422771664736234
+  },
+  {
+   "regime": "night",
+   "scheme": "oren_bin",
+   "bin": "low (<2 m/s)",
+   "rows": 584816,
+   "hours": 419,
+   "RMSE_B0": 0.9787851572036743,
+   "RMSE_B1": 0.9823600649833679,
+   "RMSE_M3": 0.686397135257721,
+   "skill_vs_B0": 0.29872543509066585
+  },
+  {
+   "regime": "night",
+   "scheme": "oren_bin",
+   "bin": "mid (2-4 m/s)",
+   "rows": 276648,
+   "hours": 203,
+   "RMSE_B0": 1.021619200706482,
+   "RMSE_B1": 1.0210131406784058,
+   "RMSE_M3": 0.7235376834869385,
+   "skill_vs_B0": 0.29177360509024364
+  },
+  {
+   "regime": "night",
+   "scheme": "tercile",
+   "bin": "T1 (<1.6)",
+   "rows": 293542,
+   "hours": 212,
+   "RMSE_B0": 0.8530000448226929,
+   "RMSE_B1": 0.8616325259208679,
+   "RMSE_M3": 0.5925152897834778,
+   "skill_vs_B0": 0.30537484331945164
+  },
+  {
+   "regime": "night",
+   "scheme": "tercile",
+   "bin": "T2 (1.6-2.0)",
+   "rows": 296760,
+   "hours": 211,
+   "RMSE_B0": 1.0964407920837402,
+   "RMSE_B1": 1.0961511135101318,
+   "RMSE_M3": 0.7725681662559509,
+   "skill_vs_B0": 0.29538542178121885
+  },
+  {
+   "regime": "night",
+   "scheme": "tercile",
+   "bin": "T3 (>=2.0)",
+   "rows": 290428,
+   "hours": 212,
+   "RMSE_B0": 0.9812675714492798,
+   "RMSE_B1": 0.9805843234062195,
+   "RMSE_M3": 0.6960261464118958,
+   "skill_vs_B0": 0.2906866927397771
+  }
+ ],
+ "top_features": {
+  "day": {
+   "learner": "catboost",
+   "features": [
+    {
+     "feature": "surface_solar_radiation_downwards_hourly",
+     "importance": 0.07644662827239825,
+     "group": "M3"
+    },
+    {
+     "feature": "NDMI_j",
+     "importance": 0.0736317055422831,
+     "group": "M2"
+    },
+    {
+     "feature": "NDMI_i",
+     "importance": 0.06951981810594124,
+     "group": "M2"
+    },
+    {
+     "feature": "Albedo_i",
+     "importance": 0.05578228375135664,
+     "group": "M2"
+    },
+    {
+     "feature": "Albedo_j",
+     "importance": 0.05501213516175738,
+     "group": "M2"
+    },
+    {
+     "feature": "hour_sin",
+     "importance": 0.05495704431870823,
+     "group": "B1"
+    },
+    {
+     "feature": "SVF_j",
+     "importance": 0.04772919424020124,
+     "group": "M2"
+    },
+    {
+     "feature": "SVF_i",
+     "importance": 0.04640328658390279,
+     "group": "M2"
+    },
+    {
+     "feature": "NDBI_i",
+     "importance": 0.041481347866635855,
+     "group": "M2"
+    },
+    {
+     "feature": "NDBI_j",
+     "importance": 0.040157220466956585,
+     "group": "M2"
+    }
+   ]
+  },
+  "night": {
+   "learner": "catboost",
+   "features": [
+    {
+     "feature": "log_mw_i",
+     "importance": 0.09808270154829643,
+     "group": "M2"
+    },
+    {
+     "feature": "log_mw_j",
+     "importance": 0.0969740944556115,
+     "group": "M2"
+    },
+    {
+     "feature": "SVF_j",
+     "importance": 0.06291834958741055,
+     "group": "M2"
+    },
+    {
+     "feature": "relative_humidity_2m",
+     "importance": 0.06216222123158851,
+     "group": "M3"
+    },
+    {
+     "feature": "SVF_i",
+     "importance": 0.06131809109791087,
+     "group": "M2"
+    },
+    {
+     "feature": "surface_net_thermal_radiation_hourly",
+     "importance": 0.06038739254026344,
+     "group": "M3"
+    },
+    {
+     "feature": "NDBI_i",
+     "importance": 0.055377709791746985,
+     "group": "M2"
+    },
+    {
+     "feature": "NDBI_j",
+     "importance": 0.05493415590003416,
+     "group": "M2"
+    },
+    {
+     "feature": "NDVI_j",
+     "importance": 0.04920933817567322,
+     "group": "M2"
+    },
+    {
+     "feature": "surface_solar_radiation_downwards_accumulation",
+     "importance": 0.04828404470353564,
+     "group": "M3"
+    }
+   ]
+  }
+ },
+ "aggregation": [
+  {
+   "regime": "day",
+   "model": "B0 (copy neighbours)",
+   "col": "B0",
+   "weights": "equal",
+   "RMSE": 1.3540447438071652,
+   "MAE": 0.9909088776008897
+  },
+  {
+   "regime": "day",
+   "model": "B0 (copy neighbours)",
+   "col": "B0",
+   "weights": "idw",
+   "RMSE": 1.3297619262051636,
+   "MAE": 0.9736663419841757
+  },
+  {
+   "regime": "day",
+   "model": "best B1",
+   "col": "B1|ridge",
+   "weights": "equal",
+   "RMSE": 1.3458578755627857,
+   "MAE": 0.9943963942940369
+  },
+  {
+   "regime": "day",
+   "model": "best B1",
+   "col": "B1|ridge",
+   "weights": "idw",
+   "RMSE": 1.3260733553617776,
+   "MAE": 0.9793664773804791
+  },
+  {
+   "regime": "day",
+   "model": "best M3",
+   "col": "M3|catboost",
+   "weights": "equal",
+   "RMSE": 1.1127232287522242,
+   "MAE": 0.8003461132706244
+  },
+  {
+   "regime": "day",
+   "model": "best M3",
+   "col": "M3|catboost",
+   "weights": "idw",
+   "RMSE": 1.0959839826837536,
+   "MAE": 0.7840072292683619
+  },
+  {
+   "regime": "night",
+   "model": "B0 (copy neighbours)",
+   "col": "B0",
+   "weights": "equal",
+   "RMSE": 0.7033210767159761,
+   "MAE": 0.49886141525473343
+  },
+  {
+   "regime": "night",
+   "model": "B0 (copy neighbours)",
+   "col": "B0",
+   "weights": "idw",
+   "RMSE": 0.6828314004436262,
+   "MAE": 0.4788137550988726
+  },
+  {
+   "regime": "night",
+   "model": "best B1",
+   "col": "B1|ridge",
+   "weights": "equal",
+   "RMSE": 0.7092880334767265,
+   "MAE": 0.5056403866556113
+  },
+  {
+   "regime": "night",
+   "model": "best B1",
+   "col": "B1|ridge",
+   "weights": "idw",
+   "RMSE": 0.6900781092447927,
+   "MAE": 0.48798459003519923
+  },
+  {
+   "regime": "night",
+   "model": "best M3",
+   "col": "M3|catboost",
+   "weights": "equal",
+   "RMSE": 0.6288179164600641,
+   "MAE": 0.4363700087167844
+  },
+  {
+   "regime": "night",
+   "model": "best M3",
+   "col": "M3|catboost",
+   "weights": "idw",
+   "RMSE": 0.6145887323523962,
+   "MAE": 0.42356302913203614
+  }
+ ],
+ "examples": {
+  "day": {
+   "time": "2024-08-13 15:00:00-04:00",
+   "i": 2968885,
+   "j": 2558027,
+   "T_i": 25.259260177612305,
+   "T_j": 23.796297073364258,
+   "label": 1.4629629850387573,
+   "features": [
+    {
+     "feature": "dist_m",
+     "value": 2652.6865234375,
+     "group": "B1",
+     "description": "distance between target i and reference j (m)"
+    },
+    {
+     "feature": "bearing_sin",
+     "value": 0.3996705710887909,
+     "group": "B1",
+     "description": "sine of the bearing from j to i"
+    },
+    {
+     "feature": "bearing_cos",
+     "value": 0.9166588187217712,
+     "group": "B1",
+     "description": "cosine of the bearing from j to i"
+    },
+    {
+     "feature": "hour_sin",
+     "value": -0.7071067690849304,
+     "group": "B1",
+     "description": "hour of day, sine"
+    },
+    {
+     "feature": "hour_cos",
+     "value": -0.7071067690849304,
+     "group": "B1",
+     "description": "hour of day, cosine"
+    },
+    {
+     "feature": "SVF_i",
+     "value": 0.99824059009552,
+     "group": "M2",
+     "description": "sky view factor (tree + building DSM, 0--1), target i"
+    },
+    {
+     "feature": "SVF_j",
+     "value": 0.8149483799934387,
+     "group": "M2",
+     "description": "sky view factor (tree + building DSM, 0--1), reference j"
+    },
+    {
+     "feature": "dSVF",
+     "value": 0.1832921952009201,
+     "group": "M2",
+     "description": "sky view factor (tree + building DSM, 0--1), i minus j"
+    },
+    {
+     "feature": "NDBI_i",
+     "value": -0.12434909492731094,
+     "group": "M2",
+     "description": "built-up index (Landsat, summer 2024), target i"
+    },
+    {
+     "feature": "NDBI_j",
+     "value": 0.06882169097661972,
+     "group": "M2",
+     "description": "built-up index (Landsat, summer 2024), reference j"
+    },
+    {
+     "feature": "dNDBI",
+     "value": -0.19317078590393066,
+     "group": "M2",
+     "description": "built-up index (Landsat, summer 2024), i minus j"
+    },
+    {
+     "feature": "NDVI_i",
+     "value": 0.485415518283844,
+     "group": "M2",
+     "description": "vegetation index (Landsat, summer 2024), target i"
+    },
+    {
+     "feature": "NDVI_j",
+     "value": 0.27389442920684814,
+     "group": "M2",
+     "description": "vegetation index (Landsat, summer 2024), reference j"
+    },
+    {
+     "feature": "dNDVI",
+     "value": 0.21152108907699585,
+     "group": "M2",
+     "description": "vegetation index (Landsat, summer 2024), i minus j"
+    },
+    {
+     "feature": "Albedo_i",
+     "value": 0.17661131918430328,
+     "group": "M2",
+     "description": "surface albedo (summer 2024), target i"
+    },
+    {
+     "feature": "Albedo_j",
+     "value": 0.14407359063625336,
+     "group": "M2",
+     "description": "surface albedo (summer 2024), reference j"
+    },
+    {
+     "feature": "dAlbedo",
+     "value": 0.03253772854804993,
+     "group": "M2",
+     "description": "surface albedo (summer 2024), i minus j"
+    },
+    {
+     "feature": "NDMI_i",
+     "value": 0.14982371032238007,
+     "group": "M2",
+     "description": "moisture index, target i"
+    },
+    {
+     "feature": "NDMI_j",
+     "value": 0.10408568382263184,
+     "group": "M2",
+     "description": "moisture index, reference j"
+    },
+    {
+     "feature": "dNDMI",
+     "value": 0.04573802277445793,
+     "group": "M2",
+     "description": "moisture index, i minus j"
+    },
+    {
+     "feature": "log_mw_i",
+     "value": 6.337002277374268,
+     "group": "M2",
+     "description": "log(1 + distance to nearest motorway/trunk/primary road, m), target i"
+    },
+    {
+     "feature": "log_mw_j",
+     "value": 5.424618721008301,
+     "group": "M2",
+     "description": "log(1 + distance to nearest motorway/trunk/primary road, m), reference j"
+    },
+    {
+     "feature": "dlog_mw",
+     "value": 0.9123835563659668,
+     "group": "M2",
+     "description": "log(1 + distance to nearest motorway/trunk/primary road, m), i minus j"
+    },
+    {
+     "feature": "ESA_50_i",
+     "value": 1.0,
+     "group": "M2",
+     "description": "ESA WorldCover built-up (1) or not (0), target i"
+    },
+    {
+     "feature": "ESA_50_j",
+     "value": 0.0,
+     "group": "M2",
+     "description": "ESA WorldCover built-up (1) or not (0), reference j"
+    },
+    {
+     "feature": "same_landcover",
+     "value": 0.0,
+     "group": "M2",
+     "description": "1 if i and j share the ESA land-cover class"
+    },
+    {
+     "feature": "delev",
+     "value": -6.572337627410889,
+     "group": "M2",
+     "description": "elevation of i minus elevation of j (m)"
+    },
+    {
+     "feature": "zenith_angle",
+     "value": 31.083478927612305,
+     "group": "M3",
+     "description": "solar zenith angle (deg)"
+    },
+    {
+     "feature": "surface_solar_radiation_downwards_hourly",
+     "value": 265.8038330078125,
+     "group": "M3",
+     "description": "ERA5 incoming solar radiation, this hour"
+    },
+    {
+     "feature": "surface_solar_radiation_downwards_accumulation",
+     "value": 2239.2177734375,
+     "group": "M3",
+     "description": "ERA5 incoming solar radiation, accumulated over the day"
+    },
+    {
+     "feature": "surface_net_thermal_radiation_hourly",
+     "value": -41.78770446777344,
+     "group": "M3",
+     "description": "ERA5 net long-wave radiation, this hour"
+    },
+    {
+     "feature": "windspeed_10m",
+     "value": 0.859839916229248,
+     "group": "M3",
+     "description": "ERA5 wind speed at 10 m (m/s)"
+    },
+    {
+     "feature": "u_component_of_wind_10m",
+     "value": -0.07894981652498245,
+     "group": "M3",
+     "description": "ERA5 eastward wind (m/s)"
+    },
+    {
+     "feature": "v_component_of_wind_10m",
+     "value": -0.8562077283859253,
+     "group": "M3",
+     "description": "ERA5 northward wind (m/s)"
+    },
+    {
+     "feature": "relative_humidity_2m",
+     "value": 86.04083251953125,
+     "group": "M3",
+     "description": "ERA5 relative humidity (%)"
+    },
+    {
+     "feature": "temperature_2m",
+     "value": 23.643016815185547,
+     "group": "M3",
+     "description": "ERA5 air temperature at 2 m"
+    },
+    {
+     "feature": "total_precipitation_hourly",
+     "value": 0.001585463178344071,
+     "group": "M3",
+     "description": "ERA5 precipitation, this hour"
+    }
+   ],
+   "predictions": {
+    "B0": 0.0,
+    "B1": {
+     "learner": "ridge",
+     "dT_hat": 0.2530885338783264
+    },
+    "M2": {
+     "learner": "catboost",
+     "dT_hat": 0.4296514391899109
+    },
+    "M3": {
+     "learner": "catboost",
+     "dT_hat": 0.742932915687561
+    },
+    "M3sel": {
+     "learner": "catboost",
+     "dT_hat": -0.1824493557214737
+    }
+   },
+   "aggregation": {
+    "n_ref": 37,
+    "T_true": 25.259260177612305,
+    "M3_equal": 24.131641749695348,
+    "M3_idw": 24.36620605500054,
+    "B0_equal": 23.42392395638131
+   }
+  },
+  "night": {
+   "time": "2024-07-25 02:00:00-04:00",
+   "i": 2558025,
+   "j": 2401090,
+   "T_i": 23.712963104248047,
+   "T_j": 23.268518447875977,
+   "label": 0.4444444477558136,
+   "features": [
+    {
+     "feature": "dist_m",
+     "value": 2703.603271484375,
+     "group": "B1",
+     "description": "distance between target i and reference j (m)"
+    },
+    {
+     "feature": "bearing_sin",
+     "value": -0.5925421118736267,
+     "group": "B1",
+     "description": "sine of the bearing from j to i"
+    },
+    {
+     "feature": "bearing_cos",
+     "value": -0.8055394887924194,
+     "group": "B1",
+     "description": "cosine of the bearing from j to i"
+    },
+    {
+     "feature": "hour_sin",
+     "value": 0.5,
+     "group": "B1",
+     "description": "hour of day, sine"
+    },
+    {
+     "feature": "hour_cos",
+     "value": 0.8660253882408142,
+     "group": "B1",
+     "description": "hour of day, cosine"
+    },
+    {
+     "feature": "SVF_i",
+     "value": 0.9946907162666321,
+     "group": "M2",
+     "description": "sky view factor (tree + building DSM, 0--1), target i"
+    },
+    {
+     "feature": "SVF_j",
+     "value": 0.7599135637283325,
+     "group": "M2",
+     "description": "sky view factor (tree + building DSM, 0--1), reference j"
+    },
+    {
+     "feature": "dSVF",
+     "value": 0.23477713763713837,
+     "group": "M2",
+     "description": "sky view factor (tree + building DSM, 0--1), i minus j"
+    },
+    {
+     "feature": "NDBI_i",
+     "value": -0.00661886390298605,
+     "group": "M2",
+     "description": "built-up index (Landsat, summer 2024), target i"
+    },
+    {
+     "feature": "NDBI_j",
+     "value": -0.03720663860440254,
+     "group": "M2",
+     "description": "built-up index (Landsat, summer 2024), reference j"
+    },
+    {
+     "feature": "dNDBI",
+     "value": 0.030587775632739067,
+     "group": "M2",
+     "description": "built-up index (Landsat, summer 2024), i minus j"
+    },
+    {
+     "feature": "NDVI_i",
+     "value": 0.27935507893562317,
+     "group": "M2",
+     "description": "vegetation index (Landsat, summer 2024), target i"
+    },
+    {
+     "feature": "NDVI_j",
+     "value": 0.1622835099697113,
+     "group": "M2",
+     "description": "vegetation index (Landsat, summer 2024), reference j"
+    },
+    {
+     "feature": "dNDVI",
+     "value": 0.11707156896591187,
+     "group": "M2",
+     "description": "vegetation index (Landsat, summer 2024), i minus j"
+    },
+    {
+     "feature": "log_mw_i",
+     "value": 7.665359020233154,
+     "group": "M2",
+     "description": "log(1 + distance to nearest motorway/trunk/primary road, m), target i"
+    },
+    {
+     "feature": "log_mw_j",
+     "value": 1.5086029767990112,
+     "group": "M2",
+     "description": "log(1 + distance to nearest motorway/trunk/primary road, m), reference j"
+    },
+    {
+     "feature": "dlog_mw",
+     "value": 6.1567559242248535,
+     "group": "M2",
+     "description": "log(1 + distance to nearest motorway/trunk/primary road, m), i minus j"
+    },
+    {
+     "feature": "ESA_50_i",
+     "value": 1.0,
+     "group": "M2",
+     "description": "ESA WorldCover built-up (1) or not (0), target i"
+    },
+    {
+     "feature": "ESA_50_j",
+     "value": 1.0,
+     "group": "M2",
+     "description": "ESA WorldCover built-up (1) or not (0), reference j"
+    },
+    {
+     "feature": "same_landcover",
+     "value": 1.0,
+     "group": "M2",
+     "description": "1 if i and j share the ESA land-cover class"
+    },
+    {
+     "feature": "delev",
+     "value": -0.9394701719284058,
+     "group": "M2",
+     "description": "elevation of i minus elevation of j (m)"
+    },
+    {
+     "feature": "surface_net_thermal_radiation_hourly",
+     "value": -19.6577205657959,
+     "group": "M3",
+     "description": "ERA5 net long-wave radiation, this hour"
+    },
+    {
+     "feature": "surface_thermal_radiation_downwards_hourly",
+     "value": 426.0611267089844,
+     "group": "M3",
+     "description": "ERA5 incoming long-wave radiation, this hour"
+    },
+    {
+     "feature": "surface_solar_radiation_downwards_accumulation",
+     "value": -9.699044312583283e-05,
+     "group": "M3",
+     "description": "ERA5 incoming solar radiation, accumulated over the day"
+    },
+    {
+     "feature": "windspeed_10m",
+     "value": 1.9926038980484009,
+     "group": "M3",
+     "description": "ERA5 wind speed at 10 m (m/s)"
+    },
+    {
+     "feature": "u_component_of_wind_10m",
+     "value": 0.9003823399543762,
+     "group": "M3",
+     "description": "ERA5 eastward wind (m/s)"
+    },
+    {
+     "feature": "v_component_of_wind_10m",
+     "value": 1.777577519416809,
+     "group": "M3",
+     "description": "ERA5 northward wind (m/s)"
+    },
+    {
+     "feature": "relative_humidity_2m",
+     "value": 94.52012634277344,
+     "group": "M3",
+     "description": "ERA5 relative humidity (%)"
+    },
+    {
+     "feature": "temperature_2m",
+     "value": 24.946163177490234,
+     "group": "M3",
+     "description": "ERA5 air temperature at 2 m"
+    },
+    {
+     "feature": "total_precipitation_hourly",
+     "value": 4.138254371355288e-05,
+     "group": "M3",
+     "description": "ERA5 precipitation, this hour"
+    }
+   ],
+   "predictions": {
+    "B0": 0.0,
+    "B1": {
+     "learner": "ridge",
+     "dT_hat": 0.058178406208753586
+    },
+    "M2": {
+     "learner": "catboost",
+     "dT_hat": 0.126674622297287
+    },
+    "M3": {
+     "learner": "catboost",
+     "dT_hat": 0.18312861025333405
+    },
+    "M3sel": {
+     "learner": "catboost",
+     "dT_hat": -0.30107855796813965
+    }
+   },
+   "aggregation": {
+    "n_ref": 36,
+    "T_true": 23.712963104248047,
+    "M3_equal": 23.61015027952898,
+    "M3_idw": 23.493588633239284,
+    "B0_equal": 23.665894932217068
+   }
+  }
+ },
+ "selection": {
+  "day": {
+   "n_full": 37,
+   "selected": [
+    "hour_sin",
+    "hour_cos",
+    "SVF_j",
+    "NDBI_i",
+    "NDBI_j",
+    "NDVI_i",
+    "NDVI_j",
+    "Albedo_i",
+    "Albedo_j",
+    "NDMI_i",
+    "NDMI_j",
+    "dNDMI",
+    "log_mw_j",
+    "ESA_50_i",
+    "ESA_50_j",
+    "delev",
+    "zenith_angle",
+    "surface_solar_radiation_downwards_hourly",
+    "surface_solar_radiation_downwards_accumulation",
+    "surface_net_thermal_radiation_hourly",
+    "windspeed_10m",
+    "relative_humidity_2m",
+    "total_precipitation_hourly"
+   ],
+   "RMSE_full": 1.2523928880691528,
+   "RMSE_sel": 1.29232656955719,
+   "learner_sel": "catboost"
+  },
+  "night": {
+   "n_full": 30,
+   "selected": [
+    "NDBI_j",
+    "NDVI_j",
+    "dNDVI",
+    "log_mw_i",
+    "log_mw_j",
+    "surface_net_thermal_radiation_hourly",
+    "surface_thermal_radiation_downwards_hourly"
+   ],
+   "RMSE_full": 0.6912844777107239,
+   "RMSE_sel": 0.7280703186988831,
+   "learner_sel": "catboost"
+  }
+ },
+ "learner_names": {
+  "lgbm": "LightGBM",
+  "xgb": "XGBoost",
+  "ridge": "Ridge",
+  "catboost": "CatBoost"
+ }
+}
